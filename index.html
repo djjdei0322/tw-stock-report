@@ -1,0 +1,4595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台股盤後多空特徵觀察報表（1151201）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .disclaimer {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .top-bar {
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .meta {
+      color: #4b5563;
+      font-size: 14px;
+    }
+    .ai-box {
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      border-left: 5px solid #2563eb;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .ai-box h2 {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      color: #1e3a8a;
+    }
+    .ai-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .stock-id {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      margin-right: 8px;
+    }
+    .stock-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .price-box {
+      font-size: 14px;
+      color: #374151;
+    }
+    .metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #f9fafb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 12px 0 14px 0;
+      font-size: 13.5px;
+      color: #374151;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 768px) {
+      .columns { grid-template-columns: 1fr; }
+    }
+    .col {
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .bull-col {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .bear-col {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .col-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .bull-col .col-title { color: #991b1b; }
+    .bear-col .col-title { color: #166534; }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .empty-item {
+      color: #6b7280;
+      list-style: none;
+      margin-left: -18px;
+    }
+    .empty-box {
+      background: #ffffff;
+      padding: 28px;
+      text-align: center;
+      border-radius: 12px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>使用與風險聲明：</strong>本報表僅供個人程式研究與親友私下交流參考，不構成任何買賣建議或投資保證。股市有風險，請自行審慎評估並自負盈虧。
+    </div>
+
+    <div class="top-bar">
+      <div>
+        <h1>台股盤後多空特徵觀察報表</h1>
+        <div class="meta">資料交易日：1151201 ｜ 符合標的：138 檔</div>
+      </div>
+      <div class="meta">產出時間：2026-12-02 23:33</div>
+    </div>
+
+    
+
+    
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2314</span>
+                  <span class="stock-name">台揚</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>1.62</strong> ｜ 20MA乖離 <strong>-4.71%</strong> ｜ 量 <strong>3062 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 38.7 / D 47.47</b></span>
+                <span>外資：<b>-3 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-3 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-3張)</li><li class='bear-item'>外資賣超(-3張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2880</span>
+                  <span class="stock-name">華南金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>42.05</strong> ｜ 20MA乖離 <strong>-3.72%</strong> ｜ 量 <strong>37592 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 50.0 / D 53.7</b></span>
+                <span>外資：<b>-2,535 張</b></span>
+                <span>投信：<b>-13,074 張</b></span>
+                <span>三大法人合計：<b>-15,378 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-15378張)</li><li class='bear-item'>外資賣超(-2535張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2207</span>
+                  <span class="stock-name">和泰車</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>528.0</strong> ｜ 20MA乖離 <strong>-3.12%</strong> ｜ 量 <strong>649 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 49.44 / D 53.52</b></span>
+                <span>外資：<b>-373 張</b></span>
+                <span>投信：<b>+74 張</b></span>
+                <span>三大法人合計：<b>-318 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>投信買超(74張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-318張)</li><li class='bear-item'>外資賣超(-373張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">5876</span>
+                  <span class="stock-name">上海商銀</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>49.95</strong> ｜ 20MA乖離 <strong>-3.06%</strong> ｜ 量 <strong>19025 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 48.2 / D 53.1</b></span>
+                <span>外資：<b>+3,227 張</b></span>
+                <span>投信：<b>-5,680 張</b></span>
+                <span>三大法人合計：<b>-2,268 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-2268張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6443</span>
+                  <span class="stock-name">元晶</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>26.25</strong> ｜ 20MA乖離 <strong>-2.23%</strong> ｜ 量 <strong>23143 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 41.6 / D 48.81</b></span>
+                <span>外資：<b>+749 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+731 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(731張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6669</span>
+                  <span class="stock-name">緯穎</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>1660.0</strong> ｜ 20MA乖離 <strong>-2.21%</strong> ｜ 量 <strong>5785 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 34.13 / D 43.78</b></span>
+                <span>外資：<b>+524 張</b></span>
+                <span>投信：<b>-621 張</b></span>
+                <span>三大法人合計：<b>-181 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-181張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2618</span>
+                  <span class="stock-name">長榮航</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>47.9</strong> ｜ 20MA乖離 <strong>-2.1%</strong> ｜ 量 <strong>60385 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 60.91 / D 57.34</b></span>
+                <span>外資：<b>-14,845 張</b></span>
+                <span>投信：<b>+3,385 張</b></span>
+                <span>三大法人合計：<b>-11,285 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>投信買超(3385張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-11285張)</li><li class='bear-item'>外資賣超(-14845張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3017</span>
+                  <span class="stock-name">奇鋐</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>2900.0</strong> ｜ 20MA乖離 <strong>-2.03%</strong> ｜ 量 <strong>5114 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 45.5 / D 50.8</b></span>
+                <span>外資：<b>-892 張</b></span>
+                <span>投信：<b>+112 張</b></span>
+                <span>三大法人合計：<b>-667 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>投信買超(112張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-667張)</li><li class='bear-item'>外資賣超(-892張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2002</span>
+                  <span class="stock-name">中鋼</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>17.75</strong> ｜ 20MA乖離 <strong>-1.93%</strong> ｜ 量 <strong>43625 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 56.57 / D 55.89</b></span>
+                <span>外資：<b>-19,389 張</b></span>
+                <span>投信：<b>-49 張</b></span>
+                <span>三大法人合計：<b>-20,035 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-20035張)</li><li class='bear-item'>外資賣超(-19389張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2543</span>
+                  <span class="stock-name">皇昌</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>24.85</strong> ｜ 20MA乖離 <strong>-1.68%</strong> ｜ 量 <strong>1874 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 58.89 / D 56.67</b></span>
+                <span>外資：<b>-573 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-560 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-560張)</li><li class='bear-item'>外資賣超(-573張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2610</span>
+                  <span class="stock-name">華航</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>22.1</strong> ｜ 20MA乖離 <strong>-1.67%</strong> ｜ 量 <strong>32305 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 48.02 / D 51.46</b></span>
+                <span>外資：<b>-10,165 張</b></span>
+                <span>投信：<b>+1,107 張</b></span>
+                <span>三大法人合計：<b>-11,483 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>投信買超(1107張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-11483張)</li><li class='bear-item'>外資賣超(-10165張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2368</span>
+                  <span class="stock-name">金像電</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>989.0</strong> ｜ 20MA乖離 <strong>-1.54%</strong> ｜ 量 <strong>14434 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 57.03 / D 56.05</b></span>
+                <span>外資：<b>-1,116 張</b></span>
+                <span>投信：<b>+505 張</b></span>
+                <span>三大法人合計：<b>-762 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>投信買超(505張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-762張)</li><li class='bear-item'>外資賣超(-1116張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3576</span>
+                  <span class="stock-name">聯合再生</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>15.3</strong> ｜ 20MA乖離 <strong>-1.45%</strong> ｜ 量 <strong>18326 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 59.03 / D 56.71</b></span>
+                <span>外資：<b>-1,140 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,133 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-1133張)</li><li class='bear-item'>外資賣超(-1140張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2385</span>
+                  <span class="stock-name">群光</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>95.0</strong> ｜ 20MA乖離 <strong>-1.35%</strong> ｜ 量 <strong>1842 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 22.22 / D 37.04</b></span>
+                <span>外資：<b>-463 張</b></span>
+                <span>投信：<b>-167 張</b></span>
+                <span>三大法人合計：<b>-618 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-618張)</li><li class='bear-item'>外資賣超(-463張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3701</span>
+                  <span class="stock-name">大眾控</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>62.2</strong> ｜ 20MA乖離 <strong>-1.35%</strong> ｜ 量 <strong>25870 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 58.59 / D 56.57</b></span>
+                <span>外資：<b>+770 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+756 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(756張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">4904</span>
+                  <span class="stock-name">遠傳</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>102.5</strong> ｜ 20MA乖離 <strong>-1.2%</strong> ｜ 量 <strong>14613 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.2 / D 45.99</b></span>
+                <span>外資：<b>-4,520 張</b></span>
+                <span>投信：<b>+1,409 張</b></span>
+                <span>三大法人合計：<b>-4,397 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>投信買超(1409張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-4397張)</li><li class='bear-item'>外資賣超(-4520張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00712</span>
+                  <span class="stock-name">復華富時不動產</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>6.78</strong> ｜ 20MA乖離 <strong>-1.17%</strong> ｜ 量 <strong>23117 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 46.41 / D 52.51</b></span>
+                <span>外資：<b>-10,595 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-11,565 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-11565張)</li><li class='bear-item'>外資賣超(-10595張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2377</span>
+                  <span class="stock-name">微星</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>129.0</strong> ｜ 20MA乖離 <strong>-1.15%</strong> ｜ 量 <strong>3631 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 43.21 / D 49.79</b></span>
+                <span>外資：<b>-153 張</b></span>
+                <span>投信：<b>-12 張</b></span>
+                <span>三大法人合計：<b>-251 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-251張)</li><li class='bear-item'>外資賣超(-153張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2912</span>
+                  <span class="stock-name">統一超</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>203.5</strong> ｜ 20MA乖離 <strong>-1.09%</strong> ｜ 量 <strong>3236 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 45.24 / D 50.0</b></span>
+                <span>外資：<b>-719 張</b></span>
+                <span>投信：<b>-779 張</b></span>
+                <span>三大法人合計：<b>-1,487 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-1487張)</li><li class='bear-item'>外資賣超(-719張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3138</span>
+                  <span class="stock-name">耀登</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>82.7</strong> ｜ 20MA乖離 <strong>-1.08%</strong> ｜ 量 <strong>1183 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 53.78 / D 53.43</b></span>
+                <span>外資：<b>+69 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+68 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>三大法人買超(68張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2347</span>
+                  <span class="stock-name">聯強</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>72.2</strong> ｜ 20MA乖離 <strong>-1.03%</strong> ｜ 量 <strong>8596 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 52.87 / D 53.64</b></span>
+                <span>外資：<b>-4,694 張</b></span>
+                <span>投信：<b>+2,198 張</b></span>
+                <span>三大法人合計：<b>-2,397 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>投信買超(2198張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-2397張)</li><li class='bear-item'>外資賣超(-4694張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">5871</span>
+                  <span class="stock-name">中租-KY</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>96.5</strong> ｜ 20MA乖離 <strong>-1.03%</strong> ｜ 量 <strong>38193 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 27.87 / D 39.79</b></span>
+                <span>外資：<b>-1,125 張</b></span>
+                <span>投信：<b>-12,171 張</b></span>
+                <span>三大法人合計：<b>-13,315 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>量能明顯萎縮(&lt;5日均量60%)</li><li class='bear-item'>三大法人賣超(-13315張)</li><li class='bear-item'>外資賣超(-1125張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">5880</span>
+                  <span class="stock-name">合庫金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>26.35</strong> ｜ 20MA乖離 <strong>-1.03%</strong> ｜ 量 <strong>14637 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 46.72 / D 50.9</b></span>
+                <span>外資：<b>-2,394 張</b></span>
+                <span>投信：<b>-37 張</b></span>
+                <span>三大法人合計：<b>-2,802 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>量能明顯萎縮(&lt;5日均量60%)</li><li class='bear-item'>三大法人賣超(-2802張)</li><li class='bear-item'>外資賣超(-2394張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2316</span>
+                  <span class="stock-name">楠梓電</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>126.0</strong> ｜ 20MA乖離 <strong>-0.98%</strong> ｜ 量 <strong>8579 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 43.06 / D 47.69</b></span>
+                <span>外資：<b>-1,147 張</b></span>
+                <span>投信：<b>+98 張</b></span>
+                <span>三大法人合計：<b>-1,070 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>投信買超(98張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-1070張)</li><li class='bear-item'>外資賣超(-1147張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3005</span>
+                  <span class="stock-name">神基</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>99.1</strong> ｜ 20MA乖離 <strong>-0.95%</strong> ｜ 量 <strong>2687 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.11 / D 42.96</b></span>
+                <span>外資：<b>-743 張</b></span>
+                <span>投信：<b>-44 張</b></span>
+                <span>三大法人合計：<b>-527 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-527張)</li><li class='bear-item'>外資賣超(-743張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00686R</span>
+                  <span class="stock-name">群益臺灣加權反1</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>1.05</strong> ｜ 20MA乖離 <strong>-0.94%</strong> ｜ 量 <strong>11009 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 33.33 / D 42.59</b></span>
+                <span>外資：<b>0 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,497 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-1497張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2838</span>
+                  <span class="stock-name">聯邦銀</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>18.75</strong> ｜ 20MA乖離 <strong>-0.92%</strong> ｜ 量 <strong>1656 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.86 / D 45.21</b></span>
+                <span>外資：<b>-911 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-920 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-920張)</li><li class='bear-item'>外資賣超(-911張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6869</span>
+                  <span class="stock-name">雲豹能源</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>53.7</strong> ｜ 20MA乖離 <strong>-0.92%</strong> ｜ 量 <strong>602 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.65 / D 40.83</b></span>
+                <span>外資：<b>-48 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-44 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-44張)</li><li class='bear-item'>外資賣超(-48張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00753L</span>
+                  <span class="stock-name">中信中國50正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>7.19</strong> ｜ 20MA乖離 <strong>-0.9%</strong> ｜ 量 <strong>16571 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 45.43 / D 49.84</b></span>
+                <span>外資：<b>-489 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-2,210 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-2210張)</li><li class='bear-item'>外資賣超(-489張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1722</span>
+                  <span class="stock-name">台肥</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>36.25</strong> ｜ 20MA乖離 <strong>-0.89%</strong> ｜ 量 <strong>4249 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 24.89 / D 37.93</b></span>
+                <span>外資：<b>+328 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+319 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(319張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2102</span>
+                  <span class="stock-name">泰豐</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>13.9</strong> ｜ 20MA乖離 <strong>-0.89%</strong> ｜ 量 <strong>552 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.56 / D 45.93</b></span>
+                <span>外資：<b>-186 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-186 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-186張)</li><li class='bear-item'>外資賣超(-186張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2474</span>
+                  <span class="stock-name">可成</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>195.5</strong> ｜ 20MA乖離 <strong>-0.89%</strong> ｜ 量 <strong>3149 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 34.92 / D 45.5</b></span>
+                <span>外資：<b>-168 張</b></span>
+                <span>投信：<b>-222 張</b></span>
+                <span>三大法人合計：<b>-428 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-428張)</li><li class='bear-item'>外資賣超(-168張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1524</span>
+                  <span class="stock-name">耿鼎</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>25.75</strong> ｜ 20MA乖離 <strong>-0.87%</strong> ｜ 量 <strong>1005 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 63.33 / D 57.22</b></span>
+                <span>外資：<b>-68 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-68 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>量能明顯萎縮(&lt;5日均量60%)</li><li class='bear-item'>三大法人賣超(-68張)</li><li class='bear-item'>外資賣超(-68張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00676R</span>
+                  <span class="stock-name">富邦臺灣加權反1</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>5.8</strong> ｜ 20MA乖離 <strong>-0.85%</strong> ｜ 量 <strong>26579 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 33.33 / D 41.67</b></span>
+                <span>外資：<b>+1,376 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-2,530 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-2530張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1103</span>
+                  <span class="stock-name">嘉泥</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.2</strong> ｜ 20MA乖離 <strong>-0.81%</strong> ｜ 量 <strong>913 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 33.33 / D 43.21</b></span>
+                <span>外資：<b>-510 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-508 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-508張)</li><li class='bear-item'>外資賣超(-510張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2891</span>
+                  <span class="stock-name">中信金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>67.7</strong> ｜ 20MA乖離 <strong>-0.81%</strong> ｜ 量 <strong>75738 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.81 / D 45.37</b></span>
+                <span>外資：<b>+5,362 張</b></span>
+                <span>投信：<b>-15,491 張</b></span>
+                <span>三大法人合計：<b>-9,209 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-9209張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">4934</span>
+                  <span class="stock-name">太極</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.35</strong> ｜ 20MA乖離 <strong>-0.8%</strong> ｜ 量 <strong>2232 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 34.92 / D 44.97</b></span>
+                <span>外資：<b>-651 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-654 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量較5日均量放大(1.6倍)</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-654張)</li><li class='bear-item'>外資賣超(-651張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2412</span>
+                  <span class="stock-name">中華電</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>162.5</strong> ｜ 20MA乖離 <strong>-0.76%</strong> ｜ 量 <strong>31395 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 25.93 / D 38.27</b></span>
+                <span>外資：<b>+2,393 張</b></span>
+                <span>投信：<b>+112 張</b></span>
+                <span>三大法人合計：<b>+2,887 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>三大法人買超(2887張)</li><li class='bull-item'>投信買超(112張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1905</span>
+                  <span class="stock-name">華紙</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.0</strong> ｜ 20MA乖離 <strong>-0.74%</strong> ｜ 量 <strong>1066 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.56 / D 45.93</b></span>
+                <span>外資：<b>-382 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-382 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-382張)</li><li class='bear-item'>外資賣超(-382張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2027</span>
+                  <span class="stock-name">大成鋼</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>44.35</strong> ｜ 20MA乖離 <strong>-0.73%</strong> ｜ 量 <strong>10931 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.6 / D 48.23</b></span>
+                <span>外資：<b>+690 張</b></span>
+                <span>投信：<b>-1,096 張</b></span>
+                <span>三大法人合計：<b>-686 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-686張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2887</span>
+                  <span class="stock-name">台新新光金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>34.3</strong> ｜ 20MA乖離 <strong>-0.72%</strong> ｜ 量 <strong>78421 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 39.56 / D 45.38</b></span>
+                <span>外資：<b>-3,012 張</b></span>
+                <span>投信：<b>-16,241 張</b></span>
+                <span>三大法人合計：<b>-17,107 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-17107張)</li><li class='bear-item'>外資賣超(-3012張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3034</span>
+                  <span class="stock-name">聯詠</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>450.0</strong> ｜ 20MA乖離 <strong>-0.72%</strong> ｜ 量 <strong>5057 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 60.17 / D 57.09</b></span>
+                <span>外資：<b>+2,158 張</b></span>
+                <span>投信：<b>-1,634 張</b></span>
+                <span>三大法人合計：<b>+644 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(644張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00632R</span>
+                  <span class="stock-name">元大台灣50反1</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.59</strong> ｜ 20MA乖離 <strong>-0.7%</strong> ｜ 量 <strong>376111 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.56 / D 43.2</b></span>
+                <span>外資：<b>-10,214 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-43,538 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-43538張)</li><li class='bear-item'>外資賣超(-10214張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00708L</span>
+                  <span class="stock-name">期元大S&amp;P黃金正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>53.5</strong> ｜ 20MA乖離 <strong>-0.7%</strong> ｜ 量 <strong>4493 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 37.29 / D 42.37</b></span>
+                <span>外資：<b>+126 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-871 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-871張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">009832</span>
+                  <span class="stock-name">兆豐美國黃金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>9.4</strong> ｜ 20MA乖離 <strong>-0.69%</strong> ｜ 量 <strong>2937 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 37.96 / D 43.52</b></span>
+                <span>外資：<b>-3 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+160 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(160張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-3張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2357</span>
+                  <span class="stock-name">華碩</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>807.0</strong> ｜ 20MA乖離 <strong>-0.68%</strong> ｜ 量 <strong>4302 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 62.25 / D 57.32</b></span>
+                <span>外資：<b>+1,345 張</b></span>
+                <span>投信：<b>-1,170 張</b></span>
+                <span>三大法人合計：<b>+216 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(216張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00752</span>
+                  <span class="stock-name">中信中國50</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>20.82</strong> ｜ 20MA乖離 <strong>-0.67%</strong> ｜ 量 <strong>1174 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 44.37 / D 49.36</b></span>
+                <span>外資：<b>-118 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-590 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-590張)</li><li class='bear-item'>外資賣超(-118張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1473</span>
+                  <span class="stock-name">台南</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>15.05</strong> ｜ 20MA乖離 <strong>-0.66%</strong> ｜ 量 <strong>783 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.9 / D 42.38</b></span>
+                <span>外資：<b>-130 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-130 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量較5日均量放大(1.7倍)</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-130張)</li><li class='bear-item'>外資賣超(-130張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3040</span>
+                  <span class="stock-name">遠見</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>22.55</strong> ｜ 20MA乖離 <strong>-0.66%</strong> ｜ 量 <strong>568 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.17 / D 46.44</b></span>
+                <span>外資：<b>-16 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-16 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-16張)</li><li class='bear-item'>外資賣超(-16張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00738U</span>
+                  <span class="stock-name">期元大道瓊白銀</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>34.2</strong> ｜ 20MA乖離 <strong>-0.62%</strong> ｜ 量 <strong>2824 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 42.16 / D 45.56</b></span>
+                <span>外資：<b>-205 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-985 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-985張)</li><li class='bear-item'>外資賣超(-205張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2515</span>
+                  <span class="stock-name">中工</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>9.59</strong> ｜ 20MA乖離 <strong>-0.62%</strong> ｜ 量 <strong>4171 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 27.14 / D 39.05</b></span>
+                <span>外資：<b>-1,131 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,129 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-1129張)</li><li class='bear-item'>外資賣超(-1131張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2913</span>
+                  <span class="stock-name">農林</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.92</strong> ｜ 20MA乖離 <strong>-0.61%</strong> ｜ 量 <strong>1705 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 30.0 / D 40.37</b></span>
+                <span>外資：<b>-400 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-396 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-396張)</li><li class='bear-item'>外資賣超(-400張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00939</span>
+                  <span class="stock-name">統一台灣高息動能</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>21.92</strong> ｜ 20MA乖離 <strong>-0.59%</strong> ｜ 量 <strong>3868 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 50.87 / D 52.06</b></span>
+                <span>外資：<b>+40 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,223 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-1223張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00664R</span>
+                  <span class="stock-name">國泰臺灣加權反1</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>1.71</strong> ｜ 20MA乖離 <strong>-0.58%</strong> ｜ 量 <strong>48095 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.0 / D 44.44</b></span>
+                <span>外資：<b>-57 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-20,520 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-20520張)</li><li class='bear-item'>外資賣超(-57張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6285</span>
+                  <span class="stock-name">啟碁</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>213.5</strong> ｜ 20MA乖離 <strong>-0.58%</strong> ｜ 量 <strong>43397 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 49.64 / D 51.4</b></span>
+                <span>外資：<b>-2,212 張</b></span>
+                <span>投信：<b>+908 張</b></span>
+                <span>三大法人合計：<b>-2,164 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>投信買超(908張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-2164張)</li><li class='bear-item'>外資賣超(-2212張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2211</span>
+                  <span class="stock-name">長榮鋼</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>77.9</strong> ｜ 20MA乖離 <strong>-0.57%</strong> ｜ 量 <strong>599 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 23.33 / D 37.78</b></span>
+                <span>外資：<b>-152 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-154 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-154張)</li><li class='bear-item'>外資賣超(-152張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00650L</span>
+                  <span class="stock-name">復華香港正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>13.91</strong> ｜ 20MA乖離 <strong>-0.54%</strong> ｜ 量 <strong>2985 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 50.61 / D 51.16</b></span>
+                <span>外資：<b>-20 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,175 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-1175張)</li><li class='bear-item'>外資賣超(-20張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2069</span>
+                  <span class="stock-name">運錩</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>22.85</strong> ｜ 20MA乖離 <strong>-0.54%</strong> ｜ 量 <strong>541 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 62.82 / D 56.84</b></span>
+                <span>外資：<b>+13 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+26 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(26張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2539</span>
+                  <span class="stock-name">櫻花建</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>29.05</strong> ｜ 20MA乖離 <strong>-0.51%</strong> ｜ 量 <strong>534 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.62 / D 43.77</b></span>
+                <span>外資：<b>-95 張</b></span>
+                <span>投信：<b>+44 張</b></span>
+                <span>三大法人合計：<b>-54 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li><li class='bull-item'>投信買超(44張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-54張)</li><li class='bear-item'>外資賣超(-95張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2884</span>
+                  <span class="stock-name">玉山金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>39.15</strong> ｜ 20MA乖離 <strong>-0.51%</strong> ｜ 量 <strong>34524 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.03 / D 39.97</b></span>
+                <span>外資：<b>-8,265 張</b></span>
+                <span>投信：<b>-1,506 張</b></span>
+                <span>三大法人合計：<b>-9,521 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-9521張)</li><li class='bear-item'>外資賣超(-8265張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6873</span>
+                  <span class="stock-name">泓德能源</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>38.95</strong> ｜ 20MA乖離 <strong>-0.51%</strong> ｜ 量 <strong>532 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 46.38 / D 48.79</b></span>
+                <span>外資：<b>-124 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-127 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-127張)</li><li class='bear-item'>外資賣超(-124張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1101</span>
+                  <span class="stock-name">台泥</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>25.3</strong> ｜ 20MA乖離 <strong>-0.49%</strong> ｜ 量 <strong>16071 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 39.9 / D 46.97</b></span>
+                <span>外資：<b>-4,361 張</b></span>
+                <span>投信：<b>-30 張</b></span>
+                <span>三大法人合計：<b>-4,331 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-4331張)</li><li class='bear-item'>外資賣超(-4361張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1217</span>
+                  <span class="stock-name">愛之味</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>9.08</strong> ｜ 20MA乖離 <strong>-0.49%</strong> ｜ 量 <strong>885 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 27.95 / D 40.43</b></span>
+                <span>外資：<b>-336 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-335 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-335張)</li><li class='bear-item'>外資賣超(-336張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2371</span>
+                  <span class="stock-name">大同</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>25.5</strong> ｜ 20MA乖離 <strong>-0.49%</strong> ｜ 量 <strong>7884 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 43.7 / D 49.14</b></span>
+                <span>外資：<b>+534 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+581 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(581張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2520</span>
+                  <span class="stock-name">冠德</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>31.8</strong> ｜ 20MA乖離 <strong>-0.47%</strong> ｜ 量 <strong>663 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 27.58 / D 39.44</b></span>
+                <span>外資：<b>-299 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-303 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-303張)</li><li class='bear-item'>外資賣超(-299張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2634</span>
+                  <span class="stock-name">漢翔</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>48.6</strong> ｜ 20MA乖離 <strong>-0.46%</strong> ｜ 量 <strong>4627 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 42.21 / D 48.23</b></span>
+                <span>外資：<b>-34 張</b></span>
+                <span>投信：<b>-1,122 張</b></span>
+                <span>三大法人合計：<b>-1,198 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-1198張)</li><li class='bear-item'>外資賣超(-34張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1218</span>
+                  <span class="stock-name">泰山</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>11.35</strong> ｜ 20MA乖離 <strong>-0.44%</strong> ｜ 量 <strong>691 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.98 / D 43.74</b></span>
+                <span>外資：<b>-256 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-256 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-256張)</li><li class='bear-item'>外資賣超(-256張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1440</span>
+                  <span class="stock-name">南紡</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>11.2</strong> ｜ 20MA乖離 <strong>-0.44%</strong> ｜ 量 <strong>723 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 47.22 / D 50.93</b></span>
+                <span>外資：<b>-214 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-214 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-214張)</li><li class='bear-item'>外資賣超(-214張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1617</span>
+                  <span class="stock-name">榮星</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>17.0</strong> ｜ 20MA乖離 <strong>-0.44%</strong> ｜ 量 <strong>761 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 62.63 / D 57.91</b></span>
+                <span>外資：<b>-34 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-43 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-43張)</li><li class='bear-item'>外資賣超(-34張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2614</span>
+                  <span class="stock-name">東森</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>11.3</strong> ｜ 20MA乖離 <strong>-0.44%</strong> ｜ 量 <strong>766 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 33.33 / D 44.44</b></span>
+                <span>外資：<b>-319 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-328 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-328張)</li><li class='bear-item'>外資賣超(-319張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00984D</span>
+                  <span class="stock-name">主動聯博全球非投</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>9.58</strong> ｜ 20MA乖離 <strong>-0.42%</strong> ｜ 量 <strong>11538 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 53.54 / D 54.88</b></span>
+                <span>外資：<b>-3,937 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-6,902 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-6902張)</li><li class='bear-item'>外資賣超(-3937張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2379</span>
+                  <span class="stock-name">瑞昱</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>730.0</strong> ｜ 20MA乖離 <strong>-0.41%</strong> ｜ 量 <strong>4397 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.62 / D 44.36</b></span>
+                <span>外資：<b>+2,140 張</b></span>
+                <span>投信：<b>-1,697 張</b></span>
+                <span>三大法人合計：<b>+554 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>三大法人買超(554張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3056</span>
+                  <span class="stock-name">富華新</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.0</strong> ｜ 20MA乖離 <strong>-0.41%</strong> ｜ 量 <strong>1341 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 49.52 / D 52.06</b></span>
+                <span>外資：<b>-584 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-615 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-615張)</li><li class='bear-item'>外資賣超(-584張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00963</span>
+                  <span class="stock-name">中信全球高股息</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.31</strong> ｜ 20MA乖離 <strong>-0.4%</strong> ｜ 量 <strong>1373 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 51.59 / D 54.23</b></span>
+                <span>外資：<b>-597 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-649 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-649張)</li><li class='bear-item'>外資賣超(-597張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3045</span>
+                  <span class="stock-name">台灣大</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>123.5</strong> ｜ 20MA乖離 <strong>-0.4%</strong> ｜ 量 <strong>14863 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 26.39 / D 38.43</b></span>
+                <span>外資：<b>+2,629 張</b></span>
+                <span>投信：<b>+2,465 張</b></span>
+                <span>三大法人合計：<b>+5,321 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>三大法人買超(5321張)</li><li class='bull-item'>投信買超(2465張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2905</span>
+                  <span class="stock-name">三商</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.9</strong> ｜ 20MA乖離 <strong>-0.39%</strong> ｜ 量 <strong>1382 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 32.22 / D 41.85</b></span>
+                <span>外資：<b>-543 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-443 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>量能明顯萎縮(&lt;5日均量60%)</li><li class='bear-item'>三大法人賣超(-443張)</li><li class='bear-item'>外資賣超(-543張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00635U</span>
+                  <span class="stock-name">期元大S&amp;P黃金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>37.23</strong> ｜ 20MA乖離 <strong>-0.36%</strong> ｜ 量 <strong>2330 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.98 / D 41.62</b></span>
+                <span>外資：<b>+176 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-599 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-599張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2204</span>
+                  <span class="stock-name">中華</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>49.0</strong> ｜ 20MA乖離 <strong>-0.36%</strong> ｜ 量 <strong>824 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 39.05 / D 45.61</b></span>
+                <span>外資：<b>-185 張</b></span>
+                <span>投信：<b>-11 張</b></span>
+                <span>三大法人合計：<b>-200 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-200張)</li><li class='bear-item'>外資賣超(-185張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2511</span>
+                  <span class="stock-name">太子</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>7.63</strong> ｜ 20MA乖離 <strong>-0.33%</strong> ｜ 量 <strong>600 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 22.22 / D 37.04</b></span>
+                <span>外資：<b>-237 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-236 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-236張)</li><li class='bear-item'>外資賣超(-237張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00665L</span>
+                  <span class="stock-name">富邦恒生國企正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>7.82</strong> ｜ 20MA乖離 <strong>-0.32%</strong> ｜ 量 <strong>8353 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 47.09 / D 48.78</b></span>
+                <span>外資：<b>-207 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+232 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(232張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-207張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00688L</span>
+                  <span class="stock-name">國泰20年美債正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>6.23</strong> ｜ 20MA乖離 <strong>-0.32%</strong> ｜ 量 <strong>4278 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 27.78 / D 40.74</b></span>
+                <span>外資：<b>-95 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+2,013 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(2013張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-95張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2206</span>
+                  <span class="stock-name">三陽工業</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>61.7</strong> ｜ 20MA乖離 <strong>-0.32%</strong> ｜ 量 <strong>730 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 28.02 / D 38.97</b></span>
+                <span>外資：<b>-498 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-498 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-498張)</li><li class='bear-item'>外資賣超(-498張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2208</span>
+                  <span class="stock-name">台船</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>15.9</strong> ｜ 20MA乖離 <strong>-0.31%</strong> ｜ 量 <strong>1134 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 26.67 / D 40.0</b></span>
+                <span>外資：<b>-35 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-35 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-35張)</li><li class='bear-item'>外資賣超(-35張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2504</span>
+                  <span class="stock-name">國產</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>32.15</strong> ｜ 20MA乖離 <strong>-0.31%</strong> ｜ 量 <strong>1457 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 37.5 / D 42.13</b></span>
+                <span>外資：<b>-59 張</b></span>
+                <span>投信：<b>+71 張</b></span>
+                <span>三大法人合計：<b>+1 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(1張)</li><li class='bull-item'>投信買超(71張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-59張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2812</span>
+                  <span class="stock-name">台中銀</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>15.95</strong> ｜ 20MA乖離 <strong>-0.31%</strong> ｜ 量 <strong>10438 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 26.39 / D 38.43</b></span>
+                <span>外資：<b>-5,236 張</b></span>
+                <span>投信：<b>+180 張</b></span>
+                <span>三大法人合計：<b>-5,107 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>投信買超(180張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-5107張)</li><li class='bear-item'>外資賣超(-5236張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2883B</span>
+                  <span class="stock-name">凱基金乙特</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.15</strong> ｜ 20MA乖離 <strong>-0.31%</strong> ｜ 量 <strong>826 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.56 / D 45.93</b></span>
+                <span>外資：<b>-202 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-176 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-176張)</li><li class='bear-item'>外資賣超(-202張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00655L</span>
+                  <span class="stock-name">國泰中國A50正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>28.13</strong> ｜ 20MA乖離 <strong>-0.3%</strong> ｜ 量 <strong>1215 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 54.4 / D 52.87</b></span>
+                <span>外資：<b>-6 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+245 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(245張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-6張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1723</span>
+                  <span class="stock-name">中碳</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>66.4</strong> ｜ 20MA乖離 <strong>-0.3%</strong> ｜ 量 <strong>819 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 28.28 / D 39.06</b></span>
+                <span>外資：<b>-201 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-228 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>量能明顯萎縮(&lt;5日均量60%)</li><li class='bear-item'>三大法人賣超(-228張)</li><li class='bear-item'>外資賣超(-201張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2033</span>
+                  <span class="stock-name">佳大</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>66.1</strong> ｜ 20MA乖離 <strong>-0.3%</strong> ｜ 量 <strong>1229 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 46.08 / D 49.31</b></span>
+                <span>外資：<b>+173 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+173 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(173張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2356</span>
+                  <span class="stock-name">英業達</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>42.15</strong> ｜ 20MA乖離 <strong>-0.3%</strong> ｜ 量 <strong>21328 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 63.37 / D 57.06</b></span>
+                <span>外資：<b>+2,461 張</b></span>
+                <span>投信：<b>-7,102 張</b></span>
+                <span>三大法人合計：<b>-4,634 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-4634張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00642U</span>
+                  <span class="stock-name">期元大S&amp;P石油</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>29.84</strong> ｜ 20MA乖離 <strong>-0.28%</strong> ｜ 量 <strong>606 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 68.78 / D 59.96</b></span>
+                <span>外資：<b>-2 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-77 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-77張)</li><li class='bear-item'>外資賣超(-2張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2547</span>
+                  <span class="stock-name">日勝生</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.96</strong> ｜ 20MA乖離 <strong>-0.28%</strong> ｜ 量 <strong>989 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 48.15 / D 50.62</b></span>
+                <span>外資：<b>-668 張</b></span>
+                <span>投信：<b>-24 張</b></span>
+                <span>三大法人合計：<b>-632 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-632張)</li><li class='bear-item'>外資賣超(-668張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1708</span>
+                  <span class="stock-name">東鹼</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>46.55</strong> ｜ 20MA乖離 <strong>-0.27%</strong> ｜ 量 <strong>3151 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 58.81 / D 54.68</b></span>
+                <span>外資：<b>-371 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-370 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-370張)</li><li class='bear-item'>外資賣超(-371張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6176</span>
+                  <span class="stock-name">瑞儀</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>75.5</strong> ｜ 20MA乖離 <strong>-0.26%</strong> ｜ 量 <strong>1455 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.65 / D 45.26</b></span>
+                <span>外資：<b>-372 張</b></span>
+                <span>投信：<b>-2 張</b></span>
+                <span>三大法人合計：<b>-378 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-378張)</li><li class='bear-item'>外資賣超(-372張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2009</span>
+                  <span class="stock-name">第一銅</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>30.4</strong> ｜ 20MA乖離 <strong>-0.25%</strong> ｜ 量 <strong>673 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 54.69 / D 53.92</b></span>
+                <span>外資：<b>+50 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+37 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(37張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6120</span>
+                  <span class="stock-name">達運</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.15</strong> ｜ 20MA乖離 <strong>-0.25%</strong> ｜ 量 <strong>1133 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 51.32 / D 51.68</b></span>
+                <span>外資：<b>-239 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-239 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>KD死亡交叉</li><li class='bear-item'>三大法人賣超(-239張)</li><li class='bear-item'>外資賣超(-239張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00680L</span>
+                  <span class="stock-name">元大美債20正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>6.25</strong> ｜ 20MA乖離 <strong>-0.24%</strong> ｜ 量 <strong>5419 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 22.22 / D 37.04</b></span>
+                <span>外資：<b>-223 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+1,939 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(1939張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-223張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1305</span>
+                  <span class="stock-name">華夏</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.25</strong> ｜ 20MA乖離 <strong>-0.24%</strong> ｜ 量 <strong>1104 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 63.49 / D 58.2</b></span>
+                <span>外資：<b>+419 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+419 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(419張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2882</span>
+                  <span class="stock-name">國泰金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>104.0</strong> ｜ 20MA乖離 <strong>-0.24%</strong> ｜ 量 <strong>74190 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 51.52 / D 50.51</b></span>
+                <span>外資：<b>+11,871 張</b></span>
+                <span>投信：<b>-15,900 張</b></span>
+                <span>三大法人合計：<b>-3,725 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-3725張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">9919</span>
+                  <span class="stock-name">康那香</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.5</strong> ｜ 20MA乖離 <strong>-0.24%</strong> ｜ 量 <strong>516 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 22.22 / D 37.04</b></span>
+                <span>外資：<b>+102 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+103 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(103張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">3049</span>
+                  <span class="stock-name">精金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>10.7</strong> ｜ 20MA乖離 <strong>-0.23%</strong> ｜ 量 <strong>2852 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 55.56 / D 54.07</b></span>
+                <span>外資：<b>+354 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+303 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(303張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">9934</span>
+                  <span class="stock-name">成霖</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.81</strong> ｜ 20MA乖離 <strong>-0.23%</strong> ｜ 量 <strong>614 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.69 / D 45.84</b></span>
+                <span>外資：<b>-176 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-176 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-176張)</li><li class='bear-item'>外資賣超(-176張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1201</span>
+                  <span class="stock-name">味全</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>11.1</strong> ｜ 20MA乖離 <strong>-0.22%</strong> ｜ 量 <strong>983 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 33.33 / D 40.74</b></span>
+                <span>外資：<b>-277 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-277 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-277張)</li><li class='bear-item'>外資賣超(-277張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2317</span>
+                  <span class="stock-name">鴻海</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>226.5</strong> ｜ 20MA乖離 <strong>-0.22%</strong> ｜ 量 <strong>35459 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 70.37 / D 60.49</b></span>
+                <span>外資：<b>+5,270 張</b></span>
+                <span>投信：<b>+87 張</b></span>
+                <span>三大法人合計：<b>+4,420 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(4420張)</li><li class='bull-item'>投信買超(87張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">5521</span>
+                  <span class="stock-name">工信</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>11.35</strong> ｜ 20MA乖離 <strong>-0.22%</strong> ｜ 量 <strong>1506 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 58.89 / D 54.81</b></span>
+                <span>外資：<b>-7 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-15 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-15張)</li><li class='bear-item'>外資賣超(-7張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00633L</span>
+                  <span class="stock-name">富邦上証正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>40.49</strong> ｜ 20MA乖離 <strong>-0.21%</strong> ｜ 量 <strong>1584 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 54.07 / D 52.49</b></span>
+                <span>外資：<b>-174 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-638 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-638張)</li><li class='bear-item'>外資賣超(-174張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00637L</span>
+                  <span class="stock-name">元大滬深300正2</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>16.92</strong> ｜ 20MA乖離 <strong>-0.21%</strong> ｜ 量 <strong>17552 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 51.69 / D 51.33</b></span>
+                <span>外資：<b>-917 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+1,163 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>三大法人買超(1163張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-917張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">9939</span>
+                  <span class="stock-name">宏全</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>120.0</strong> ｜ 20MA乖離 <strong>-0.21%</strong> ｜ 量 <strong>620 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 38.89 / D 44.44</b></span>
+                <span>外資：<b>-141 張</b></span>
+                <span>投信：<b>+30 張</b></span>
+                <span>三大法人合計：<b>-84 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>投信買超(30張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-84張)</li><li class='bear-item'>外資賣超(-141張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">4306</span>
+                  <span class="stock-name">炎洲</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>12.35</strong> ｜ 20MA乖離 <strong>-0.2%</strong> ｜ 量 <strong>1008 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.75 / D 40.21</b></span>
+                <span>外資：<b>-214 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-213 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-213張)</li><li class='bear-item'>外資賣超(-214張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00671R</span>
+                  <span class="stock-name">富邦NASDAQ反1</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>2.62</strong> ｜ 20MA乖離 <strong>-0.19%</strong> ｜ 量 <strong>15222 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 69.44 / D 60.19</b></span>
+                <span>外資：<b>0 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+313 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(313張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2324</span>
+                  <span class="stock-name">仁寶</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>26.85</strong> ｜ 20MA乖離 <strong>-0.19%</strong> ｜ 量 <strong>28308 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 45.83 / D 48.61</b></span>
+                <span>外資：<b>-10,290 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-10,491 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-10491張)</li><li class='bear-item'>外資賣超(-10290張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">9907</span>
+                  <span class="stock-name">統一實</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>13.2</strong> ｜ 20MA乖離 <strong>-0.19%</strong> ｜ 量 <strong>1028 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.75 / D 40.21</b></span>
+                <span>外資：<b>-477 張</b></span>
+                <span>投信：<b>-31 張</b></span>
+                <span>三大法人合計：<b>-507 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-507張)</li><li class='bear-item'>外資賣超(-477張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1316</span>
+                  <span class="stock-name">上曜</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.12</strong> ｜ 20MA乖離 <strong>-0.18%</strong> ｜ 量 <strong>774 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 36.51 / D 42.86</b></span>
+                <span>外資：<b>-123 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-120 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-120張)</li><li class='bear-item'>外資賣超(-123張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2382</span>
+                  <span class="stock-name">廣達</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>276.5</strong> ｜ 20MA乖離 <strong>-0.18%</strong> ｜ 量 <strong>11036 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 35.56 / D 43.7</b></span>
+                <span>外資：<b>-2,908 張</b></span>
+                <span>投信：<b>+1,991 張</b></span>
+                <span>三大法人合計：<b>-655 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li><li class='bull-item'>投信買超(1991張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-655張)</li><li class='bear-item'>外資賣超(-2908張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2881</span>
+                  <span class="stock-name">富邦金</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>140.5</strong> ｜ 20MA乖離 <strong>-0.18%</strong> ｜ 量 <strong>24371 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 48.72 / D 49.57</b></span>
+                <span>外資：<b>+6,773 張</b></span>
+                <span>投信：<b>-6,035 張</b></span>
+                <span>三大法人合計：<b>+1,001 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(1001張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2105</span>
+                  <span class="stock-name">正新</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>29.55</strong> ｜ 20MA乖離 <strong>-0.17%</strong> ｜ 量 <strong>5730 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 69.93 / D 60.35</b></span>
+                <span>外資：<b>-1,425 張</b></span>
+                <span>投信：<b>+1,747 張</b></span>
+                <span>三大法人合計：<b>+257 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(257張)</li><li class='bull-item'>投信買超(1747張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>外資賣超(-1425張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2534</span>
+                  <span class="stock-name">宏盛</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>14.8</strong> ｜ 20MA乖離 <strong>-0.17%</strong> ｜ 量 <strong>715 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 55.56 / D 52.91</b></span>
+                <span>外資：<b>-359 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-361 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-361張)</li><li class='bear-item'>外資賣超(-359張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00636</span>
+                  <span class="stock-name">國泰中國A50</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>25.74</strong> ｜ 20MA乖離 <strong>-0.16%</strong> ｜ 量 <strong>1496 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 54.23 / D 52.82</b></span>
+                <span>外資：<b>+517 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-105 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-105張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1444</span>
+                  <span class="stock-name">力麗</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>6.16</strong> ｜ 20MA乖離 <strong>-0.16%</strong> ｜ 量 <strong>2345 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 68.42 / D 59.06</b></span>
+                <span>外資：<b>-146 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-146 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-146張)</li><li class='bear-item'>外資賣超(-146張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00949</span>
+                  <span class="stock-name">復華日本龍頭</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>19.46</strong> ｜ 20MA乖離 <strong>-0.15%</strong> ｜ 量 <strong>677 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 52.03 / D 51.56</b></span>
+                <span>外資：<b>+12 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+196 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>三大法人買超(196張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00983D</span>
+                  <span class="stock-name">主動富邦複合收益</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>9.84</strong> ｜ 20MA乖離 <strong>-0.15%</strong> ｜ 量 <strong>861 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 28.89 / D 39.26</b></span>
+                <span>外資：<b>-54 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-289 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量較5日均量放大(1.6倍)</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-289張)</li><li class='bear-item'>外資賣超(-54張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1909</span>
+                  <span class="stock-name">榮成</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>8.2</strong> ｜ 20MA乖離 <strong>-0.12%</strong> ｜ 量 <strong>2801 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 40.2 / D 45.99</b></span>
+                <span>外資：<b>-1,223 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-1,252 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-1252張)</li><li class='bear-item'>外資賣超(-1223張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1227</span>
+                  <span class="stock-name">佳格</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>23.35</strong> ｜ 20MA乖離 <strong>-0.11%</strong> ｜ 量 <strong>909 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.31 / D 40.07</b></span>
+                <span>外資：<b>-271 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-271 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-271張)</li><li class='bear-item'>外資賣超(-271張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">7788</span>
+                  <span class="stock-name">松川精密</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>233.0</strong> ｜ 20MA乖離 <strong>-0.11%</strong> ｜ 量 <strong>4002 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 61.2 / D 56.01</b></span>
+                <span>外資：<b>-192 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-236 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-236張)</li><li class='bear-item'>外資賣超(-192張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">8163</span>
+                  <span class="stock-name">達方</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>22.9</strong> ｜ 20MA乖離 <strong>-0.11%</strong> ｜ 量 <strong>671 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 60.0 / D 57.04</b></span>
+                <span>外資：<b>-257 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-254 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-254張)</li><li class='bear-item'>外資賣超(-257張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00945B</span>
+                  <span class="stock-name">凱基美國非投等債</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>14.51</strong> ｜ 20MA乖離 <strong>-0.1%</strong> ｜ 量 <strong>2245 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 38.89 / D 46.3</b></span>
+                <span>外資：<b>-524 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-94 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-94張)</li><li class='bear-item'>外資賣超(-524張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1402</span>
+                  <span class="stock-name">遠東新</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>26.15</strong> ｜ 20MA乖離 <strong>-0.1%</strong> ｜ 量 <strong>8989 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 29.37 / D 39.42</b></span>
+                <span>外資：<b>-5,531 張</b></span>
+                <span>投信：<b>+2,004 張</b></span>
+                <span>三大法人合計：<b>-3,593 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li><li class='bull-item'>投信買超(2004張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-3593張)</li><li class='bear-item'>外資賣超(-5531張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2603</span>
+                  <span class="stock-name">長榮</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>254.0</strong> ｜ 20MA乖離 <strong>-0.1%</strong> ｜ 量 <strong>33829 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 71.11 / D 60.74</b></span>
+                <span>外資：<b>+17,311 張</b></span>
+                <span>投信：<b>-18,421 張</b></span>
+                <span>三大法人合計：<b>-703 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-703張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2353</span>
+                  <span class="stock-name">宏碁</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>27.85</strong> ｜ 20MA乖離 <strong>-0.09%</strong> ｜ 量 <strong>7907 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 47.22 / D 49.07</b></span>
+                <span>外資：<b>-451 張</b></span>
+                <span>投信：<b>-42 張</b></span>
+                <span>三大法人合計：<b>-559 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-559張)</li><li class='bear-item'>外資賣超(-451張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">2376</span>
+                  <span class="stock-name">技嘉</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>270.0</strong> ｜ 20MA乖離 <strong>-0.09%</strong> ｜ 量 <strong>8429 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 69.41 / D 59.73</b></span>
+                <span>外資：<b>+1,001 張</b></span>
+                <span>投信：<b>-1,643 張</b></span>
+                <span>三大法人合計：<b>-413 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-413張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00701</span>
+                  <span class="stock-name">國泰股利精選30</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>38.86</strong> ｜ 20MA乖離 <strong>-0.08%</strong> ｜ 量 <strong>678 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 32.08 / D 41.12</b></span>
+                <span>外資：<b>+62 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-440 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-440張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">1102</span>
+                  <span class="stock-name">亞泥</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>32.75</strong> ｜ 20MA乖離 <strong>-0.08%</strong> ｜ 量 <strong>5541 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 31.7 / D 41.5</b></span>
+                <span>外資：<b>-1,772 張</b></span>
+                <span>投信：<b>-251 張</b></span>
+                <span>三大法人合計：<b>-2,019 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>當日收紅</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-2019張)</li><li class='bear-item'>外資賣超(-1772張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6139</span>
+                  <span class="stock-name">亞翔</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>624.0</strong> ｜ 20MA乖離 <strong>-0.08%</strong> ｜ 量 <strong>1665 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 58.89 / D 55.56</b></span>
+                <span>外資：<b>+149 張</b></span>
+                <span>投信：<b>-18 張</b></span>
+                <span>三大法人合計：<b>+126 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(126張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00639</span>
+                  <span class="stock-name">富邦深100</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>13.52</strong> ｜ 20MA乖離 <strong>-0.07%</strong> ｜ 量 <strong>1233 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 54.58 / D 52.4</b></span>
+                <span>外資：<b>+2 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>+105 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>三大法人買超(105張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00643</span>
+                  <span class="stock-name">群益深証中小</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>15.6</strong> ｜ 20MA乖離 <strong>-0.06%</strong> ｜ 量 <strong>2222 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 68.2 / D 59.05</b></span>
+                <span>外資：<b>-40 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-65 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-65張)</li><li class='bear-item'>外資賣超(-40張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">6505</span>
+                  <span class="stock-name">台塑化</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>90.0</strong> ｜ 20MA乖離 <strong>-0.06%</strong> ｜ 量 <strong>10740 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 60.66 / D 55.35</b></span>
+                <span>外資：<b>+1,625 張</b></span>
+                <span>投信：<b>-155 張</b></span>
+                <span>三大法人合計：<b>+1,254 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>當日收紅</li><li class='bull-item'>三大法人買超(1254張)</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">9921</span>
+                  <span class="stock-name">巨大</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>77.4</strong> ｜ 20MA乖離 <strong>-0.06%</strong> ｜ 量 <strong>562 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 51.85 / D 50.21</b></span>
+                <span>外資：<b>-86 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-78 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>KD黃金交叉</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-78張)</li><li class='bear-item'>外資賣超(-86張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="stock-id">00678</span>
+                  <span class="stock-name">群益那斯達克生技</span>
+                </div>
+                <div class="price-box">
+                  收盤 <strong>47.47</strong> ｜ 20MA乖離 <strong>-0.03%</strong> ｜ 量 <strong>603 張</strong>
+                </div>
+              </div>
+
+              <div class="metrics-bar">
+                <span>RSI(14)：<b>0.0</b></span>
+                <span>KD(9,3,3)：<b>K 56.44 / D 53.55</b></span>
+                <span>外資：<b>-22 張</b></span>
+                <span>投信：<b>0 張</b></span>
+                <span>三大法人合計：<b>-3 張</b></span>
+              </div>
+
+              <div class="columns">
+                <div class="col bull-col">
+                  <div class="col-title">多方特徵</div>
+                  <ul><li class='bull-item'>RSI14&lt;=30深度超賣</li><li class='bull-item'>量在5日均量±20%穩健帶</li><li class='bull-item'>成交量創近8日新高</li></ul>
+                </div>
+                <div class="col bear-col">
+                  <div class="col-title">空方特徵 / 風險提醒</div>
+                  <ul><li class='bear-item'>股價在20MA之下</li><li class='bear-item'>三大法人賣超(-3張)</li><li class='bear-item'>外資賣超(-22張)</li></ul>
+                </div>
+              </div>
+            </div>
+            
+  </div>
+</body>
+</html>
