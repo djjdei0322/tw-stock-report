@@ -47,6 +47,48 @@
       color: #4b5563;
       font-size: 14px;
     }
+    .filter-bar {
+      background: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #2563eb;
+    }
+    .filter-btn {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 13.5px;
+      color: #4b5563;
+    }
     .ai-box {
       background: #ffffff;
       padding: 18px 22px;
@@ -149,7 +191,7 @@
       list-style: none;
       margin-left: -18px;
     }
-    .empty-box {
+    .empty-box, .no-match-box {
       background: #ffffff;
       padding: 28px;
       text-align: center;
@@ -169,13 +211,29 @@
         <h1>台股盤後多空特徵觀察報表</h1>
         <div class="meta">資料交易日：1151201 ｜ 符合標的：138 檔</div>
       </div>
-      <div class="meta">產出時間：2026-12-02 23:33</div>
+      <div class="meta">產出時間：2026-12-03 00:46</div>
+    </div>
+
+    <div class="filter-bar">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="text"
+        placeholder="搜尋股票代號或名稱（例如：2330、台積電、營建）..."
+        aria-label="搜尋股票代號或名稱"
+      />
+      <button type="button" class="filter-btn active" data-filter="all">全部顯示</button>
+      <button type="button" class="filter-btn" data-filter="bull">有多方特徵</button>
+      <button type="button" class="filter-btn" data-filter="inst_buy">三大法人買超</button>
+      <button type="button" class="filter-btn" id="clearBtn">清除條件</button>
+      <span id="filterCount" class="filter-count">顯示 138 / 138 檔</span>
     </div>
 
     
 
-    
-            <div class="card">
+    <div id="cardsContainer">
+      
+            <div class="card" data-search="2314 台揚" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2314</span>
@@ -207,7 +265,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2880 華南金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2880</span>
@@ -239,7 +297,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2207 和泰車" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2207</span>
@@ -271,7 +329,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="5876 上海商銀" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">5876</span>
@@ -303,7 +361,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6443 元晶" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6443</span>
@@ -335,7 +393,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6669 緯穎" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6669</span>
@@ -367,7 +425,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2618 長榮航" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2618</span>
@@ -399,7 +457,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3017 奇鋐" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3017</span>
@@ -431,7 +489,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2002 中鋼" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2002</span>
@@ -463,7 +521,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2543 皇昌" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2543</span>
@@ -495,7 +553,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2610 華航" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2610</span>
@@ -527,7 +585,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2368 金像電" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2368</span>
@@ -559,7 +617,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3576 聯合再生" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3576</span>
@@ -591,7 +649,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2385 群光" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2385</span>
@@ -623,7 +681,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3701 大眾控" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3701</span>
@@ -655,7 +713,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="4904 遠傳" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">4904</span>
@@ -687,7 +745,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00712 復華富時不動產" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00712</span>
@@ -719,7 +777,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2377 微星" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2377</span>
@@ -751,7 +809,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2912 統一超" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2912</span>
@@ -783,7 +841,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3138 耀登" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3138</span>
@@ -815,7 +873,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2347 聯強" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2347</span>
@@ -847,7 +905,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="5871 中租-ky" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">5871</span>
@@ -879,7 +937,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="5880 合庫金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">5880</span>
@@ -911,7 +969,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2316 楠梓電" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2316</span>
@@ -943,7 +1001,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3005 神基" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3005</span>
@@ -975,7 +1033,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00686r 群益臺灣加權反1" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00686R</span>
@@ -1007,7 +1065,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2838 聯邦銀" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2838</span>
@@ -1039,7 +1097,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6869 雲豹能源" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6869</span>
@@ -1071,7 +1129,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00753l 中信中國50正2" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00753L</span>
@@ -1103,7 +1161,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1722 台肥" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1722</span>
@@ -1135,7 +1193,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2102 泰豐" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2102</span>
@@ -1167,7 +1225,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2474 可成" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2474</span>
@@ -1199,7 +1257,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1524 耿鼎" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1524</span>
@@ -1231,7 +1289,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00676r 富邦臺灣加權反1" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00676R</span>
@@ -1263,7 +1321,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1103 嘉泥" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1103</span>
@@ -1295,7 +1353,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2891 中信金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2891</span>
@@ -1327,7 +1385,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="4934 太極" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">4934</span>
@@ -1359,7 +1417,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2412 中華電" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2412</span>
@@ -1391,7 +1449,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1905 華紙" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1905</span>
@@ -1423,7 +1481,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2027 大成鋼" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2027</span>
@@ -1455,7 +1513,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2887 台新新光金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2887</span>
@@ -1487,7 +1545,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3034 聯詠" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3034</span>
@@ -1519,7 +1577,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00632r 元大台灣50反1" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00632R</span>
@@ -1551,7 +1609,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00708l 期元大s&amp;p黃金正2" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00708L</span>
@@ -1583,7 +1641,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="009832 兆豐美國黃金" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">009832</span>
@@ -1615,7 +1673,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2357 華碩" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2357</span>
@@ -1647,7 +1705,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00752 中信中國50" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00752</span>
@@ -1679,7 +1737,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1473 台南" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1473</span>
@@ -1711,7 +1769,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3040 遠見" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3040</span>
@@ -1743,7 +1801,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00738u 期元大道瓊白銀" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00738U</span>
@@ -1775,7 +1833,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2515 中工" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2515</span>
@@ -1807,7 +1865,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2913 農林" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2913</span>
@@ -1839,7 +1897,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00939 統一台灣高息動能" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00939</span>
@@ -1871,7 +1929,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00664r 國泰臺灣加權反1" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00664R</span>
@@ -1903,7 +1961,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6285 啟碁" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6285</span>
@@ -1935,7 +1993,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2211 長榮鋼" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2211</span>
@@ -1967,7 +2025,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00650l 復華香港正2" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00650L</span>
@@ -1999,7 +2057,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2069 運錩" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2069</span>
@@ -2031,7 +2089,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2539 櫻花建" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2539</span>
@@ -2063,7 +2121,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2884 玉山金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2884</span>
@@ -2095,7 +2153,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6873 泓德能源" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6873</span>
@@ -2127,7 +2185,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1101 台泥" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1101</span>
@@ -2159,7 +2217,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1217 愛之味" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1217</span>
@@ -2191,7 +2249,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2371 大同" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2371</span>
@@ -2223,7 +2281,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2520 冠德" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2520</span>
@@ -2255,7 +2313,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2634 漢翔" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2634</span>
@@ -2287,7 +2345,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1218 泰山" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1218</span>
@@ -2319,7 +2377,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1440 南紡" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1440</span>
@@ -2351,7 +2409,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1617 榮星" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1617</span>
@@ -2383,7 +2441,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2614 東森" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2614</span>
@@ -2415,7 +2473,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00984d 主動聯博全球非投" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00984D</span>
@@ -2447,7 +2505,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2379 瑞昱" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2379</span>
@@ -2479,7 +2537,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3056 富華新" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3056</span>
@@ -2511,7 +2569,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00963 中信全球高股息" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00963</span>
@@ -2543,7 +2601,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3045 台灣大" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3045</span>
@@ -2575,7 +2633,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2905 三商" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2905</span>
@@ -2607,7 +2665,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00635u 期元大s&amp;p黃金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00635U</span>
@@ -2639,7 +2697,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2204 中華" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2204</span>
@@ -2671,7 +2729,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2511 太子" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2511</span>
@@ -2703,7 +2761,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00665l 富邦恒生國企正2" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00665L</span>
@@ -2735,7 +2793,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00688l 國泰20年美債正2" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00688L</span>
@@ -2767,7 +2825,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2206 三陽工業" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2206</span>
@@ -2799,7 +2857,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2208 台船" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2208</span>
@@ -2831,7 +2889,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2504 國產" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2504</span>
@@ -2863,7 +2921,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2812 台中銀" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2812</span>
@@ -2895,7 +2953,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2883b 凱基金乙特" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2883B</span>
@@ -2927,7 +2985,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00655l 國泰中國a50正2" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00655L</span>
@@ -2959,7 +3017,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1723 中碳" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1723</span>
@@ -2991,7 +3049,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2033 佳大" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2033</span>
@@ -3023,7 +3081,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2356 英業達" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2356</span>
@@ -3055,7 +3113,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00642u 期元大s&amp;p石油" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00642U</span>
@@ -3087,7 +3145,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2547 日勝生" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2547</span>
@@ -3119,7 +3177,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1708 東鹼" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1708</span>
@@ -3151,7 +3209,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6176 瑞儀" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6176</span>
@@ -3183,7 +3241,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2009 第一銅" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2009</span>
@@ -3215,7 +3273,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6120 達運" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6120</span>
@@ -3247,7 +3305,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00680l 元大美債20正2" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00680L</span>
@@ -3279,7 +3337,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1305 華夏" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1305</span>
@@ -3311,7 +3369,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2882 國泰金" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2882</span>
@@ -3343,7 +3401,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="9919 康那香" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">9919</span>
@@ -3375,7 +3433,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="3049 精金" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">3049</span>
@@ -3407,7 +3465,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="9934 成霖" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">9934</span>
@@ -3439,7 +3497,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1201 味全" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1201</span>
@@ -3471,7 +3529,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2317 鴻海" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2317</span>
@@ -3503,7 +3561,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="5521 工信" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">5521</span>
@@ -3535,7 +3593,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00633l 富邦上証正2" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00633L</span>
@@ -3567,7 +3625,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00637l 元大滬深300正2" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00637L</span>
@@ -3599,7 +3657,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="9939 宏全" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">9939</span>
@@ -3631,7 +3689,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="4306 炎洲" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">4306</span>
@@ -3663,7 +3721,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00671r 富邦nasdaq反1" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00671R</span>
@@ -3695,7 +3753,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2324 仁寶" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2324</span>
@@ -3727,7 +3785,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="9907 統一實" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">9907</span>
@@ -3759,7 +3817,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1316 上曜" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1316</span>
@@ -3791,7 +3849,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2382 廣達" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2382</span>
@@ -3823,7 +3881,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2881 富邦金" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2881</span>
@@ -3855,7 +3913,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2105 正新" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2105</span>
@@ -3887,7 +3945,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2534 宏盛" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2534</span>
@@ -3919,7 +3977,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00636 國泰中國a50" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00636</span>
@@ -3951,7 +4009,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1444 力麗" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1444</span>
@@ -3983,7 +4041,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00949 復華日本龍頭" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00949</span>
@@ -4015,7 +4073,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00983d 主動富邦複合收益" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00983D</span>
@@ -4047,7 +4105,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1909 榮成" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1909</span>
@@ -4079,7 +4137,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1227 佳格" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1227</span>
@@ -4111,7 +4169,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="7788 松川精密" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">7788</span>
@@ -4143,7 +4201,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="8163 達方" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">8163</span>
@@ -4175,7 +4233,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00945b 凱基美國非投等債" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00945B</span>
@@ -4207,7 +4265,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1402 遠東新" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1402</span>
@@ -4239,7 +4297,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2603 長榮" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2603</span>
@@ -4271,7 +4329,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2353 宏碁" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2353</span>
@@ -4303,7 +4361,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="2376 技嘉" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">2376</span>
@@ -4335,7 +4393,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00701 國泰股利精選30" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00701</span>
@@ -4367,7 +4425,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="1102 亞泥" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">1102</span>
@@ -4399,7 +4457,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6139 亞翔" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6139</span>
@@ -4431,7 +4489,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00639 富邦深100" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00639</span>
@@ -4463,7 +4521,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00643 群益深証中小" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00643</span>
@@ -4495,7 +4553,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="6505 台塑化" data-bull="1" data-inst-buy="1">
               <div class="card-header">
                 <div>
                   <span class="stock-id">6505</span>
@@ -4527,7 +4585,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="9921 巨大" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">9921</span>
@@ -4559,7 +4617,7 @@
             </div>
             
 
-            <div class="card">
+            <div class="card" data-search="00678 群益那斯達克生技" data-bull="1" data-inst-buy="0">
               <div class="card-header">
                 <div>
                   <span class="stock-id">00678</span>
@@ -4590,6 +4648,77 @@
               </div>
             </div>
             
+    </div>
+    <div id="noMatchBox" class="no-match-box" style="display: none;">
+      找不到符合搜尋或篩選條件的股票，請試試其他代號、名稱或按「清除條件」。
+    </div>
   </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+      const clearBtn = document.getElementById("clearBtn");
+      const cards = Array.from(document.querySelectorAll("#cardsContainer .card"));
+      const filterCount = document.getElementById("filterCount");
+      const noMatchBox = document.getElementById("noMatchBox");
+
+      let activeFilter = "all";
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const hay = (card.getAttribute("data-search") || "").toLowerCase();
+          const hasBull = card.getAttribute("data-bull") === "1";
+          const hasInstBuy = card.getAttribute("data-inst-buy") === "1";
+
+          const matchText = !q || hay.includes(q);
+          let matchTag = true;
+          if (activeFilter === "bull") {
+            matchTag = hasBull;
+          } else if (activeFilter === "inst_buy") {
+            matchTag = hasInstBuy;
+          }
+
+          const show = matchText && matchTag;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount += 1;
+        });
+
+        if (filterCount) {
+          filterCount.textContent = `顯示 ${visibleCount} / ${cards.length} 檔`;
+        }
+        if (noMatchBox && cards.length > 0) {
+          noMatchBox.style.display = visibleCount === 0 ? "" : "none";
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyFilters();
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          activeFilter = "all";
+          filterBtns.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+          });
+          applyFilters();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
